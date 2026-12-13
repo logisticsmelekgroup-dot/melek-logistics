@@ -1,121 +1,587 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Melek Group Logistics — Международные перевозки</title>
-    <style>
-        :root {
-            --bg-color: #13151a;
-            --card-bg: #1c1f26;
-            --accent-color: #c58c5b;
-            --accent-hover: #b07647;
-            --text-main: #ffffff;
-            --text-muted: #9ba1ad;
-            --whatsapp-green: #25D366;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.5; }
-        .container { max-width: 480px; margin: 0 auto; background-color: var(--bg-color); min-height: 100vh; padding-bottom: 40px; border-left: 1px solid #22252e; border-right: 1px solid #22252e; }
-        .header { text-align: center; padding: 35px 20px; background: linear-gradient(180deg, #1c1f26 0%, #13151a 100%); border-bottom: 1px solid rgba(255,255,255,0.05); position: relative; }
-        .logo-text { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--text-main); text-transform: uppercase; }
-        .logo-sub { font-size: 11px; color: var(--accent-color); letter-spacing: 4px; text-transform: uppercase; margin-top: 4px; font-weight: 700; }
-        .hero-title { font-size: 21px; font-weight: 700; margin-top: 25px; line-height: 1.3; color: #ffffff; }
-        .hero-desc { font-size: 14px; color: var(--text-muted); margin-top: 12px; padding: 0 10px; }
-        .cta-buttons { padding: 20px 20px 10px 20px; display: flex; flex-direction: column; gap: 12px; }
-        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.2s; }
-        .btn-whatsapp { background-color: var(--whatsapp-green); color: #ffffff; }
-        .btn-call { background-color: var(--accent-color); color: #ffffff; }
-        .section-title { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color); padding: 25px 20px 10px 20px; font-weight: 700; }
-        .services-list { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
-        .service-card { background-color: var(--card-bg); padding: 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.03); display: flex; gap: 15px; align-items: flex-start; }
-        .service-icon { width: 32px; height: 32px; flex-shrink: 0; fill: var(--accent-color); }
-        .service-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #ffffff; }
-        .service-content p { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
-        .benefits-list { padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
-        .benefit-item { background-color: rgba(255,255,255,0.02); padding: 14px 16px; border-radius: 10px; font-size: 13.5px; border-left: 3px solid var(--accent-color); }
-        .benefit-item strong { color: #ffffff; }
-        .form-section { margin: 30px 20px; padding: 22px; background-color: var(--card-bg); border-radius: 16px; border: 1px solid rgba(197, 140, 91, 0.15); }
-        .form-title { font-size: 18px; font-weight: 700; text-align: center; margin-bottom: 4px; color: #ffffff; }
-        .form-subtitle { font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 22px; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .form-control { width: 100%; padding: 14px; background-color: var(--bg-color); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: #ffffff; font-size: 14px; outline: none; }
-        .form-control:focus { border-color: var(--accent-color); }
-        .btn-submit { width: 100%; padding: 16px; background-color: var(--accent-color); color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; }
-        .footer { text-align: center; padding: 25px 20px; font-size: 11px; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; letter-spacing: 0.5px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MELEK GROUP — Логистика, спецтехника, инертные материалы и спецодежда в РК</title>
+  <meta name="description" content="Melek Group: логистика объектов и ВЭД, аренда спецтехники в Казахстане, поставка инертных материалов (песок, щебень) и пошив спецодежды под заказ. Расчёт и заявка в WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            graphite: {
+              950: '#0b0c0e',
+              900: '#121417',
+              850: '#171a1f',
+              800: '#1f232a',
+              700: '#2d333d',
+            },
+            gold: {
+              400: '#e2be76',
+              500: '#cfa452',
+              600: '#b08637',
+            },
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="logo-text">Melek Group</div>
-            <div class="logo-sub">Logistics</div>
-            <h1 class="hero-title">Ваш надежный логистический партнер</h1>
-            <p class="hero-desc">Полный спектр транспортных услуг: от снабжения строительных объектов до международных перевозок любой сложности.</p>
+<body class="bg-graphite-950 text-zinc-100 font-sans antialiased selection:bg-gold-500/30 selection:text-gold-400">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-graphite-800/90 bg-graphite-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/30 bg-graphite-900 text-gold-400 transition group-hover:border-gold-400">
+          <svg viewBox="0 0 48 32" class="h-6 w-8 fill-none stroke-current" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 27L18 7l8 11 5-6 13 15" />
+            <path d="M18 7l-4 20" class="stroke-gold-500/60" stroke-width="1.6" />
+          </svg>
         </div>
-        <div class="cta-buttons">
-            <a href="https://wa.me/77055875888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B7%D0%BA%D0%B8." class="btn btn-whatsapp" target="_blank">
-                <svg style="width:20px;height:20px;fill:#fff" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.503-5.713-1.458L0 24zm6.59-3.535l.393.233c1.524.905 3.292 1.382 5.104 1.383 5.485 0 9.948-4.465 9.952-9.953.002-2.659-1.025-5.159-2.893-7.03C17.329 3.227 14.838 2 12.193 2 6.711 2 2.246 6.466 2.242 11.953c-.001 1.879.488 3.715 1.417 5.282l.255.433-1.003 3.666 3.737-.98z"/></svg>
-                Написать в WhatsApp
-            </a>
-            <a href="tel:+77055875888" class="btn btn-call">
-                📳 Позвонить диспетчеру
-            </a>
+        <div>
+          <div class="text-sm font-extrabold tracking-wider text-white sm:text-base">MELEK GROUP</div>
+          <div class="text-[11px] text-zinc-400">B2B-решения по Казахстану</div>
         </div>
-        <div class="section-title">Направления работы</div>
-        <div class="services-list">
-            <div class="service-card">
-                <svg class="service-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 12 10 12-4.48 12-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
-                <div class="service-content">
-                    <h3>Международная логистика</h3>
-                    <p>FTL/LTL перевозки еврофурами и контейнерами. Маршруты: СНГ, Китай, Европа, Турция. Полное сопровождение ВЭД.</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <svg class="service-icon" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm11.5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM15 12h-3V9h3v3z"/></svg>
-                <div class="service-content">
-                    <h3>Региональные перевозки</h3>
-                    <p>Оперативная и безопасная доставка любых коммерческих грузов по всем городам Республики Казахстан.</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <svg class="service-icon" viewBox="0 0 24 24"><path d="M19 13h-6v6h6v-6zm-8 6v-6H5v6h6zM5 5v6h6V5H5zm8 0v6h6V5h-6z"/></svg>
-                <div class="service-content">
-                    <h3>Строительная логистика</h3>
-                    <p>Поставка инертных материалов (песок, щебень фракций, ПГС, гравий) собственными самосвалами. Точно в срок.</p>
-                </div>
-            </div>
-        </div>
-        <div class="section-title">Почему выбирают нас</div>
-        <div class="benefits-list">
-            <div class="benefit-item"><div><strong>Фиксация цены:</strong> Расчеты прозрачны и ведутся в тенге. Стоимость крепится договором.</div></div>
-            <div class="benefit-item"><div><strong>Документы на 100%:</strong> Юридическая чистота сделок, полный пакет актов, ТТН и ЭСФ.</div></div>
-            <div class="benefit-item"><div><strong>Собственный автопарк:</strong> Контроль техсостояния техники под надзором главного инженера.</div></div>
-        </div>
-        <div class="form-section">
-            <div class="form-title">Рассчитать стоимость</div>
-            <div class="form-subtitle">Ответим в течение 15 минут</div>
-            <form action="mailto:logistics.melekgroup@gmail.com" method="post" enctype="text/plain">
-                <div class="form-group">
-                    <label>Маршрут (Откуда – Куда)</label>
-                    <input type="text" name="Маршрут" class="form-control" placeholder="Например: Караганда - Алматы" required>
-                </div>
-                <div class="form-group">
-                    <label>Что везем и объем</label>
-                    <input type="text" name="Груз" class="form-control" placeholder="Например: Металлоконструкции, 22 тонны" required>
-                </div>
-                <div class="form-group">
-                    <label>Номер телефона</label>
-                    <input type="tel" name="Телефон" class="form-control" placeholder="+7 (705) 587-58-88" required>
-                </div>
-                <button type="submit" class="btn-submit">Получить расчет</button>
-            </form>
-        </div>
-        <div class="footer">
-            <p>© 2026 ТОО Melek Group. Все права защищены.</p>
-            <p style="margin-top: 6px; color: var(--accent-color);">logistics.melekgroup@gmail.com</p>
-        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm text-zinc-300 md:flex">
+        <a href="#services" class="transition hover:text-gold-400">Направления</a>
+        <a href="#cases" class="transition hover:text-gold-400">Кейсы</a>
+        <a href="#calculator" class="transition hover:text-gold-400">Калькулятор</a>
+      </nav>
+
+      <a
+        href="https://wa.me/77055875888"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-4 py-2 text-xs font-semibold text-graphite-950 transition hover:bg-gold-400 sm:text-sm"
+      >
+        <span>WhatsApp</span>
+        <span class="hidden sm:inline">+7 705 587 58 88</span>
+      </a>
     </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-graphite-800/80 bg-gradient-to-b from-graphite-900 via-graphite-950 to-graphite-950 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-graphite-900/90 px-3.5 py-1 text-xs font-medium text-gold-400">
+            <span>Работаем по РК</span>
+            <span class="text-zinc-600">•</span>
+            <span>Оперативный расчёт под задачу</span>
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            Логистика, спецтехника, инертные материалы и спецодежда для вашего объекта
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Помогаем строительным, промышленным и торговым компаниям закрывать ключевые задачи на площадках и в цепочках поставок: от подбора техники и доставки щебня с песком до ВЭД и пошива спецодежды.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#calculator"
+              class="inline-flex items-center justify-center rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-graphite-950 transition hover:bg-gold-400"
+            >
+              Рассчитать стоимость
+            </a>
+            <a
+              href="https://wa.me/77055875888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B5%20Melek%20Group."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-xl border border-graphite-700 bg-graphite-900 px-6 py-3 text-sm font-semibold text-white transition hover:border-gold-500/50 hover:bg-graphite-850"
+            >
+              Написать в WhatsApp
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 gap-4 border-t border-graphite-800/80 pt-6 sm:grid-cols-4">
+            <div>
+              <div class="text-xl font-bold text-white">4</div>
+              <div class="text-xs text-zinc-400">основных направления</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-white">РК и ВЭД</div>
+              <div class="text-xs text-zinc-400">маршруты и поставки</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-white">B2B</div>
+              <div class="text-xs text-zinc-400">разовые и регулярные объёмы</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-gold-400">WhatsApp</div>
+              <div class="text-xs text-zinc-400">быстрая сборка заявки</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="border-b border-graphite-800/80 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <div class="text-xs font-semibold uppercase tracking-widest text-gold-400">Направления работы</div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-4xl">Что мы закрываем для бизнеса</h2>
+          <p class="mt-3 text-sm text-zinc-400 sm:text-base">
+            Выберите нужное направление — форма расчёта ниже автоматически подстроит параметры под вашу задачу.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <!-- Card 1 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-graphite-800 bg-graphite-900/80 p-6 transition hover:border-gold-500/40">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-graphite-800 px-3 py-1 text-xs font-semibold text-gold-400">01 / Логистика и ВЭД</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold text-white">Логистика объектов и ВЭД</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                Организация перевозок грузов под задачи объекта и внешнеэкономических поставок. Подбор маршрута, координация этапов и прозрачный статус доставки.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-zinc-400">
+                <li>• Подбор транспорта и маршрута под груз и сроки</li>
+                <li>• Сопровождение погрузки, движения и выгрузки</li>
+                <li>• Работа по разовым отправкам и регулярным графикам</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Логистика объектов и ВЭД"
+              class="select-service-btn mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gold-400 transition hover:text-gold-300"
+            >
+              <span>Рассчитать логистику</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-graphite-800 bg-graphite-900/80 p-6 transition hover:border-gold-500/40">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-graphite-800 px-3 py-1 text-xs font-semibold text-gold-400">02 / Спецтехника</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold text-white">Аренда спецтехники в РК</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                Подача спецтехники на строительные, дорожные и производственные площадки с учётом типа работ, объёмов и условий подъезда.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-zinc-400">
+                <li>• Земляные, погрузочные, дорожные и монтажные задачи</li>
+                <li>• Аренда на смены или длительный период</li>
+                <li>• Согласование техники до выхода на объект</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Аренда спецтехники в РК"
+              class="select-service-btn mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gold-400 transition hover:text-gold-300"
+            >
+              <span>Рассчитать аренду техники</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-graphite-800 bg-graphite-900/80 p-6 transition hover:border-gold-500/40">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-graphite-800 px-3 py-1 text-xs font-semibold text-gold-400">03 / Материалы</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold text-white">Поставка инертных материалов</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                Снабжение объектов песком, щебнем и сопутствующими материалами под темп работ и график завоза на площадку.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-zinc-400">
+                <li>• Подбор фракции и объёма под строительную задачу</li>
+                <li>• Ритмичная доставка с учётом пропускного режима</li>
+                <li>• Расчёт под разовый завоз или постоянный объём</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Поставка инертных материалов (песок, щебень)"
+              class="select-service-btn mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gold-400 transition hover:text-gold-300"
+            >
+              <span>Рассчитать поставку материалов</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-graphite-800 bg-graphite-900/80 p-6 transition hover:border-gold-500/40">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-graphite-800 px-3 py-1 text-xs font-semibold text-gold-400">04 / Спецодежда</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold text-white">Пошив спецодежды под заказ</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                Изготовление рабочей одежды и нанесение логотипа с учётом сезонности, условий труда и размерного ряда вашей команды.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-zinc-400">
+                <li>• Комплекты для стройплощадок, складов и производства</li>
+                <li>• Подбор тканей и плотности под сезон и нагрузку</li>
+                <li>• Брендирование и нанесение фирменной символики</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Пошив спецодежды"
+              class="select-service-btn mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gold-400 transition hover:text-gold-300"
+            >
+              <span>Рассчитать партию спецодежды</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="cases" class="border-b border-graphite-800/80 bg-graphite-900/40 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <div class="text-xs font-semibold uppercase tracking-widest text-gold-400">Практика</div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-4xl">Типовые сценарии работы</h2>
+          <p class="mt-3 text-sm text-zinc-400 sm:text-base">
+            Как мы выстраиваем процесс, чтобы заказчик получил точный расчёт и понятное исполнение без лишних согласований.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <div class="rounded-2xl border border-graphite-800 bg-graphite-900 p-6">
+            <div class="text-xs font-semibold text-gold-400">Сценарий • Площадка и доставка</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Снабжение объекта инертными и техникой</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+              Согласуем объёмы щебня/песка, график завоза и работу техники на участке, чтобы бригада не простаивала в ожидании материала.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-graphite-800 bg-graphite-900 p-6">
+            <div class="text-xs font-semibold text-gold-400">Сценарий • Маршруты и ВЭД</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Перевозка грузов под сроки проекта</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+              Фиксируем точки погрузки и выгрузки, характер груза и контрольные сроки — вы получаете понятную логистику вместо разрозненных подрядчиков.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-graphite-800 bg-graphite-900 p-6">
+            <div class="text-xs font-semibold text-gold-400">Сценарий • Экипировка штата</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Партия спецодежды с логотипом</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+              Собираем спецификацию по размерам, сезону и требованиям безопасности, подбираем исполнение и рассчитываем сроки пошива под ваш штат.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-5">
+            <div class="text-xs font-semibold uppercase tracking-widest text-gold-400">Конструктор заявки</div>
+            <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Соберите параметры за 1 минуту</h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+              Выберите направление, укажите локацию, объём или срок и при необходимости имя/компанию. Калькулятор сам соберёт готовый текст для отправки в WhatsApp или копирования.
+            </p>
+
+            <div class="mt-6 rounded-2xl border border-graphite-800 bg-graphite-900 p-5 text-sm">
+              <div class="font-semibold text-white">Прямая связь с Melek Group</div>
+              <p class="mt-1 text-xs text-zinc-400">Ответим по расчёту, наличию и срокам:</p>
+              <a
+                href="https://wa.me/77055875888"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-3 inline-block font-semibold text-gold-400 hover:underline"
+              >
+                +7 705 587 58 88 (WhatsApp)
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl border border-graphite-800 bg-graphite-900 p-6 sm:p-7">
+              <form id="calcForm" class="space-y-5">
+                <div>
+                  <label for="serviceSelect" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    Направление
+                  </label>
+                  <select
+                    id="serviceSelect"
+                    class="mt-2 w-full rounded-xl border border-graphite-700 bg-graphite-950 px-4 py-3 text-sm text-white focus:border-gold-400 focus:outline-none"
+                  >
+                    <option value="Логистика объектов и ВЭД">Логистика объектов и ВЭД</option>
+                    <option value="Аренда спецтехники в РК">Аренда спецтехники в РК</option>
+                    <option value="Поставка инертных материалов (песок, щебень)">Поставка инертных материалов (песок, щебень)</option>
+                    <option value="Пошив спецодежды">Пошив спецодежды</option>
+                  </select>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label id="detailLabel" for="detailInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                      Маршрут / тип груза
+                    </label>
+                    <input
+                      id="detailInput"
+                      type="text"
+                      placeholder="Например: Караганда — Астана, груз..."
+                      class="mt-2 w-full rounded-xl border border-graphite-700 bg-graphite-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label id="volumeLabel" for="volumeInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                      Объём / сроки
+                    </label>
+                    <input
+                      id="volumeInput"
+                      type="text"
+                      placeholder="Например: 20 т, отправка на этой неделе"
+                      class="mt-2 w-full rounded-xl border border-graphite-700 bg-graphite-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="locationInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                      Город / объект
+                    </label>
+                    <input
+                      id="locationInput"
+                      type="text"
+                      placeholder="Например: Караганда / площадка объекта"
+                      class="mt-2 w-full rounded-xl border border-graphite-700 bg-graphite-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="companyInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                      Имя или компания
+                    </label>
+                    <input
+                      id="companyInput"
+                      type="text"
+                      placeholder="Например: ТОО «...» / Арман"
+                      class="mt-2 w-full rounded-xl border border-graphite-700 bg-graphite-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="commentInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    Дополнительные детали
+                  </label>
+                  <input
+                    id="commentInput"
+                    type="text"
+                    placeholder="Фракция, логотип, режим работы объекта, документы..."
+                    class="mt-2 w-full rounded-xl border border-graphite-700 bg-graphite-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold-400 focus:outline-none"
+                  />
+                </div>
+
+                <!-- Preview -->
+                <div class="rounded-xl border border-graphite-800 bg-graphite-950 p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-gold-400">Готовый текст заявки</span>
+                    <button
+                      type="button"
+                      id="copyBtn"
+                      class="rounded-lg border border-graphite-700 bg-graphite-900 px-3 py-1 text-xs font-medium text-zinc-200 transition hover:border-gold-500/50 hover:text-white"
+                    >
+                      Копировать текст
+                    </button>
+                  </div>
+                  <pre id="previewText" class="mt-2.5 whitespace-pre-wrap font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm"></pre>
+                </div>
+
+                <div class="flex flex-col gap-3 sm:flex-row">
+                  <a
+                    id="whatsappSendBtn"
+                    href="https://wa.me/77055875888"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex flex-1 items-center justify-center rounded-xl bg-gold-500 px-6 py-3.5 text-sm font-bold text-graphite-950 transition hover:bg-gold-400"
+                  >
+                    Отправить заявку в WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    id="resetBtn"
+                    class="inline-flex items-center justify-center rounded-xl border border-graphite-700 bg-graphite-850 px-5 py-3.5 text-sm font-medium text-zinc-300 transition hover:bg-graphite-800 hover:text-white"
+                  >
+                    Очистить
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-graphite-800 bg-graphite-900/60 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <span class="font-bold text-white">MELEK GROUP</span> — логистика, спецтехника, инертные материалы и спецодежда в РК.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://wa.me/77055875888" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">
+          WhatsApp: +7 705 587 58 88
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PHONE = '77055875888';
+
+    const serviceConfig = {
+      'Логистика объектов и ВЭД': {
+        detailLabel: 'Маршрут / тип груза',
+        detailPlaceholder: 'Например: откуда — куда, что везём',
+        volumeLabel: 'Вес / объём и сроки',
+        volumePlaceholder: 'Например: 20 т, отправка на этой неделе',
+      },
+      'Аренда спецтехники в РК': {
+        detailLabel: 'Вид техники / задача',
+        detailPlaceholder: 'Например: экскаватор, погрузчик, самосвал, планировка',
+        volumeLabel: 'Срок аренды / смены',
+        volumePlaceholder: 'Например: 5 смен или от 2 недель',
+      },
+      'Поставка инертных материалов (песок, щебень)': {
+        detailLabel: 'Материал и фракция',
+        detailPlaceholder: 'Например: щебень фракции 5-20 / 20-40 или песок',
+        volumeLabel: 'Объём и график завоза',
+        volumePlaceholder: 'Например: 300 м³, ежедневно по 50 м³',
+      },
+      'Пошив спецодежды': {
+        detailLabel: 'Вид изделий / сезонность',
+        detailPlaceholder: 'Например: костюмы, куртки, сигнальные жилеты, демисезон',
+        volumeLabel: 'Количество комплектов и сроки',
+        volumePlaceholder: 'Например: 40 комплектов, к концу месяца',
+      },
+    };
+
+    const serviceSelect = document.getElementById('serviceSelect');
+    const detailLabel = document.getElementById('detailLabel');
+    const detailInput = document.getElementById('detailInput');
+    const volumeLabel = document.getElementById('volumeLabel');
+    const volumeInput = document.getElementById('volumeInput');
+    const locationInput = document.getElementById('locationInput');
+    const companyInput = document.getElementById('companyInput');
+    const commentInput = document.getElementById('commentInput');
+    const previewText = document.getElementById('previewText');
+    const whatsappSendBtn = document.getElementById('whatsappSendBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function applyServiceLabels() {
+      const cfg = serviceConfig[serviceSelect.value] || serviceConfig['Логистика объектов и ВЭД'];
+      detailLabel.textContent = cfg.detailLabel;
+      detailInput.placeholder = cfg.detailPlaceholder;
+      volumeLabel.textContent = cfg.volumeLabel;
+      volumeInput.placeholder = cfg.volumePlaceholder;
+    }
+
+    function buildMessage() {
+      const service = serviceSelect.value.trim();
+      const detail = detailInput.value.trim();
+      const volume = volumeInput.value.trim();
+      const location = locationInput.value.trim();
+      const company = companyInput.value.trim();
+      const comment = commentInput.value.trim();
+
+      const lines = [
+        'Здравствуйте! Заявка на расчёт — Melek Group:',
+        `• Направление: ${service}`,
+      ];
+
+      if (detail) lines.push(`• ${detailLabel.textContent}: ${detail}`);
+      if (volume) lines.push(`• ${volumeLabel.textContent}: ${volume}`);
+      if (location) lines.push(`• Город / объект: ${location}`);
+      if (company) lines.push(`• Имя / компания: ${company}`);
+      if (comment) lines.push(`• Детали: ${comment}`);
+
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      const msg = buildMessage();
+      previewText.textContent = msg;
+      whatsappSendBtn.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('.select-service-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-select-service');
+        if (chosen && serviceConfig[chosen]) {
+          serviceSelect.value = chosen;
+          applyServiceLabels();
+          updatePreview();
+        }
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    [serviceSelect, detailInput, volumeInput, locationInput, companyInput, commentInput].forEach((el) => {
+      el.addEventListener('input', () => {
+        if (el === serviceSelect) applyServiceLabels();
+        updatePreview();
+      });
+      el.addEventListener('change', () => {
+        if (el === serviceSelect) applyServiceLabels();
+        updatePreview();
+      });
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = buildMessage();
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = 'Скопировано';
+        setTimeout(() => {
+          copyBtn.textContent = prev;
+        }, 1800);
+      } catch (_) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        copyBtn.textContent = 'Скопировано';
+        setTimeout(() => {
+          copyBtn.textContent = 'Копировать текст';
+        }, 1800);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      detailInput.value = '';
+      volumeInput.value = '';
+      locationInput.value = '';
+      companyInput.value = '';
+      commentInput.value = '';
+      updatePreview();
+    });
+
+    applyServiceLabels();
+    updatePreview();
+  </script>
 </body>
 </html>
